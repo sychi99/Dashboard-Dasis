@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DASIS TA 2026/2027 - Dashboard Monitoring</title>
+  <?!= include('Styles'); ?>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Langsung ke konten utama</a>
+
+  <div class="app-shell" id="appShell">
+    <aside class="sidebar" id="sidebar" aria-label="Navigasi utama">
+      <div class="sidebar-brand">
+        <div class="brand-left">
+          <div class="brand-mark" aria-hidden="true">D</div>
+          <div class="wordmark">
+            <span>DASIS</span>
+            <span class="wordmark-tag">TA 26/27</span>
+          </div>
+        </div>
+        <button type="button" class="icon-btn collapse-btn" id="collapseSidebarBtn" title="Mode ringkas sidebar" aria-label="Toggle mode ringkas sidebar">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="M14 9l-3 3 3 3"/></svg>
+        </button>
+        <button type="button" class="close-sidebar-btn" id="closeSidebarBtn" aria-label="Tutup menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="sidebar-search-wrap">
+        <div class="sidebar-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <input type="search" id="sidebarMenuSearch" placeholder="Cari menu..." aria-label="Cari menu navigasi" autocomplete="off">
+          <kbd class="kbd-hint" title="Tekan / atau Ctrl+K">/</kbd>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav">
+        <div class="nav-group" data-group="ringkasan">
+          <div class="nav-group-label">RINGKASAN</div>
+          <button type="button" class="nav-item active" data-route="overview" data-keywords="dashboard ringkasan eksekutif kpi utama" title="Ringkasan Eksekutif">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+            <span class="nav-label">Ringkasan Eksekutif</span>
+          </button>
+          <button type="button" class="nav-item" data-route="hierarchy" data-keywords="wilayah area lokasi cabang drilldown" title="Wilayah & Lokasi">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h6v4H3zM15 3h6v4h-6zM15 10h6v4h-6zM15 17h6v4h-6zM9 9h3v10h3M12 5h3M12 12h3"/></svg>
+            <span class="nav-label">Wilayah & Lokasi</span>
+            <span class="nav-pill" id="navWilCount">15</span>
+          </button>
+          <button type="button" class="nav-item" data-route="target" data-keywords="target organik capaian ppls 12" title="Capaian Target">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>
+            <span class="nav-label">Capaian Target</span>
+          </button>
+        </div>
+
+        <div class="nav-group" data-group="analitik">
+          <div class="nav-group-label">ANALITIK</div>
+          <button type="button" class="nav-item" data-route="daily" data-keywords="tren harian grafik kumulatif perhari" title="Tren Harian">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>
+            <span class="nav-label">Tren Harian</span>
+          </button>
+          <button type="button" class="nav-item" data-route="forecast" data-keywords="proyeksi target forecast laju prediksi" title="Proyeksi Target">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16l4-4 3 2"/><path d="M14 14l5-6" stroke-dasharray="2.5 2.5"/></svg>
+            <span class="nav-label">Proyeksi Target</span>
+          </button>
+          <button type="button" class="nav-item" data-route="cohort" data-keywords="retensi kohort daftar ulang retained reactivated baru" title="Retensi & Kohort">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
+            <span class="nav-label">Retensi & Kohort</span>
+          </button>
+          <button type="button" class="nav-item" data-route="schools" data-keywords="sekolah asal paket belajar sman smp" title="Sekolah Asal & Paket">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+            <span class="nav-label">Sekolah Asal & Paket</span>
+          </button>
+          <button type="button" class="nav-item" data-route="brosur" data-keywords="sebar brosur sebro promosi diskon marketing petugas" title="Sebar Brosur (Sebro)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M8 7h8M8 11h6"/></svg>
+            <span class="nav-label">Sebar Brosur (Sebro)</span>
+          </button>
+        </div>
+
+        <div class="nav-group" data-group="operasional">
+          <div class="nav-group-label">WORKSPACE</div>
+          <button type="button" class="nav-item" data-route="finance" data-keywords="keuangan piutang tagihan angsuran lunas jatuh tempo" title="Keuangan & Piutang">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg>
+            <span class="nav-label">Keuangan & Piutang</span>
+          </button>
+          <button type="button" class="nav-item" data-route="students" data-keywords="siswa detail daftar nama nomor pii" title="Data Siswa Detail">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span class="nav-label">Data Siswa Detail</span>
+            <span class="nav-pill" id="navStudentCount">-</span>
+          </button>
+          <button type="button" class="nav-item" data-route="admin" data-keywords="upload csv kualitas data rekonsiliasi pengaturan label" title="Upload & Kualitas Data">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span class="nav-label">Upload & Kualitas Data</span>
+            <span class="nav-pill nav-pill-alert" id="navIssueCount">0</span>
+          </button>
+        </div>
+
+        <div class="nav-empty" id="navSearchEmpty" style="display:none">
+          Menu tidak ditemukan.
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="profile-card" id="profileCard">
+          <div class="profile-avatar" id="profileAvatar">AD</div>
+          <div class="profile-meta">
+            <div class="profile-name" id="userDisplayName">Mode Lokal</div>
+            <div class="profile-sub" id="userRoleLabel">Dataset TA 26/27</div>
+          </div>
+          <button type="button" class="icon-btn profile-logout" id="logoutBtn" style="display:none" title="Keluar akun" aria-label="Keluar akun">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          </button>
+        </div>
+        <div class="sidebar-meta-line">
+          <span id="dbModeLabel">Static Mode</span>
+          <span id="sidebarFocusInfo">Wilayah fokus: -</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="menu-btn" id="openSidebarBtn" aria-label="Buka menu navigasi">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          </button>
+          <h1 class="page-title" id="pageTitle">Ringkasan Eksekutif</h1>
+          <span class="snapshot-pill" id="snapshotPill">Sabtu, 19 Desember 2026 | Update 16.19 WIB</span>
+        </div>
+
+        <div class="topbar-right">
+          <div class="segmented" role="group" aria-label="Pilih semester" id="semesterSwitch">
+            <button type="button" data-sem="ALL" class="active">ALL SMT</button>
+            <button type="button" data-sem="1">SMT 1</button>
+            <button type="button" data-sem="2">SMT 2</button>
+            <button type="button" data-sem="SINT" disabled title="Data S.INT belum tersedia dalam file CSV">S.INT</button>
+          </div>
+          <select class="select" id="globalWilayahFilter" aria-label="Filter wilayah"></select>
+          <button type="button" class="btn btn-sm" id="gasRefreshBtn" title="Muat ulang data dari Google Sheets">Segarkan Sheet</button>
+          <button type="button" class="btn btn-sm" id="printReportBtn" title="Cetak halaman aktif">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            <span>Cetak</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content" id="main-content" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <!-- Student Detail Drawer -->
+  <div class="drawer-overlay" id="drawerOverlay" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer">
+      <div class="drawer-header">
+        <div>
+          <h2 class="drawer-title" id="drawerTitle">Detail Siswa</h2>
+          <div class="panel-subtitle mono-id" id="drawerSubtitle"></div>
+        </div>
+        <button type="button" class="btn btn-sm" id="closeDrawerBtn" aria-label="Tutup detail">Tutup</button>
+      </div>
+      <div class="drawer-body" id="drawerBody"></div>
+    </div>
+  </div>
+
+  <div class="chart-tooltip" id="chartTooltip" role="status" aria-live="polite"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Login Overlay (Server Mode) -->
+  <div class="login-screen" id="loginScreen" style="display:none" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <form class="login-card" id="loginForm">
+      <div class="wordmark" style="margin-bottom:6px">
+        <span>DASIS</span>
+        <span class="wordmark-tag">TA 26/27</span>
+      </div>
+      <h2 id="loginTitle" style="margin:0 0 4px;font-size:18px">Masuk ke Dashboard</h2>
+      <p style="margin:0 0 16px;font-size:13px;color:var(--ink-secondary)">Gunakan akun internal untuk mengakses data wilayah dan siswa.</p>
+      <div class="login-field">
+        <label for="loginUser">Username</label>
+        <input type="text" class="input" id="loginUser" name="username" autocomplete="username" required placeholder="admin">
+      </div>
+      <div class="login-field">
+        <label for="loginPass">Password</label>
+        <input type="password" class="input" id="loginPass" name="password" autocomplete="current-password" required placeholder="Masukkan password">
+      </div>
+      <div id="loginError" class="notice notice-danger" style="display:none;margin-bottom:12px"></div>
+      <button type="submit" class="btn btn-primary" id="loginSubmitBtn" style="width:100%;height:40px">Masuk</button>
+    </form>
+  </div>
+
+  <div class="login-screen" id="gasLoadingScreen" style="display:flex">
+    <div class="login-card" style="text-align:center">
+      <div class="wordmark" style="justify-content:center;margin-bottom:8px"><span>DASIS</span><span class="wordmark-tag">Google Sheets</span></div>
+      <h2 style="margin:0 0 6px;font-size:16px">Memuat Data dari Google Sheets...</h2>
+      <p id="gasLoadingMsg" style="margin:0;font-size:13px;color:var(--ink-secondary)">Membaca 6 sheet dan menormalisasi angka.</p>
+      <div id="gasErrorBox" class="notice notice-danger" style="display:none;margin-top:12px;text-align:left"></div>
+    </div>
+  </div>
+  <?!= include('Charts'); ?>
+  <?!= include('App'); ?>
+</body>
+</html>
